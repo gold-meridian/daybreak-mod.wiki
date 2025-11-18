@@ -184,7 +184,7 @@ Combines this object with definite values from `SpritebatchSnapshot` to create a
 
 Lets you use a `SpriteBatch` without being concerned about its outside state (such as whether it's already started). Useful for intercepting existing rendering routines.
 
-Saves the incoming `Begin` parameters of the `SpriteBatch` if the `SpriteBatch` is already started and applies it upon `Dispose`. Call `SpriteBatchScope.Begin` to actually begin the `SpriteBatch` with the values you want. Initializing the scope only ends the `SpriteBatch` without starting it.
+Saves the incoming `Begin` parameters of the `SpriteBatch` if the `SpriteBatch` is already started and applies it upon `Dispose`. Initializing the scope only ends the `SpriteBatch` without starting it, so be sure to pass your parameters to `SpriteBatch.Begin` when you're ready to begin it.
 
 This snippet from the `DrawOutlinedScope` implementation demonstrates what it excels at:
 
