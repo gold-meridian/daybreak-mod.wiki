@@ -57,3 +57,37 @@ rtLease = ScreenspaceTargetPool.Shared.Rent(
     (width, height, targetWidth, targetHeight) => (targetWidth, targetHeight)
 );
 ```
+
+## Effect Chaining
+
+In DAYBREAK, you can use buffers to chain multiple effects. This is done by defining a `DrawWithEffectsScope` which captures the data you want to apply effects to to a buffer and then applies those effects.
+
+You should use the `DrawWithEffects` extension to `SpriteBatch`.
+
+This example showcases rendering a texture from a `DrawData` object by initializing a target the size of the image, copying that image to the target, and applying a collection of effects:
+
+```cs
+var effectChain = Main.spriteBatch.DrawWithEffects(
+    RenderTargetPool.Shared,
+    cdd.texture.Size().ToPoint(),
+    clearColor: Color.Transparent,
+    effects: shaders[..^1].Select(x => EffectChainEntry.FromPlayerShader(player, PlayerShader.FromPacked(x), cd)).ToArray()
+);
+using (effectChain)
+{
+    Main.spriteBatch.Draw(cdd.texture, Vector2.Zero, Color.White);
+}
+```
+
+Note in the above example that `effectChain` itself is preserved after disposal. This is because we need the leased target it produces to use later:
+
+```cs
+cdd.texture = effectChain.Lease.Target;
+RenderTargetPool.ReturnNextFrame(effectChain.Lease);
+```
+
+The `DrawData` object (`cdd`) now references our buffer with the effects applied. In the context of this code, the `DrawData` is then consumed past this scope and we have to queue the lease to be disposed next frame since we cannot know how it's used/when it's safe to dispose it in the same frame.
+
+## Outline Rendering
+
+TODO; probably should wait until we use a shader for it.
