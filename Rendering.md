@@ -58,6 +58,10 @@ rtLease = ScreenspaceTargetPool.Shared.Rent(
 );
 ```
 
+### `Return`
+
+Returns the leased target and stops reinitializing the underlying `RenderTarget2D` on resize.
+
 ## Effect Chaining
 
 In DAYBREAK, you can use buffers to chain multiple effects. This is done by defining a `DrawWithEffectsScope` which captures the data you want to apply effects to to a buffer and then applies those effects.
