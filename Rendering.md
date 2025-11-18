@@ -62,6 +62,26 @@ rtLease = ScreenspaceTargetPool.Shared.Rent(
 
 Returns the leased target and stops reinitializing the underlying `RenderTarget2D` on resize.
 
+## `RenderTargetScope`
+
+Defines a scope which allows you to easily swap out the active targets of a graphics device, automatically restoring the previous targets (if any) when 
+disposed. By default, this API will [preserve the contents of the swapped targets](#Render-Target-Preservation);
+
+This example from NIGHTSHADE showcases rendering a texture to an RT through scoping it.
+
+```cs
+using (cursorShadowTarget.Scope(clearColor: Color.Transparent))
+{
+    var asset = TextureAssets.Cursors[smart ? 1 : 0].Value;
+    spriteBatch.Begin(ss with { SortMode = SpriteSortMode.Deferred });
+    spriteBatch.Draw(asset, Vector2.Zero, color);
+    spriteBatch.End();
+}
+```
+
+> [!TIP]
+> It is preferred that you create scopes through the `Scope` extension method: `rtLease.Scope()`.
+
 ## Effect Chaining
 
 In DAYBREAK, you can use buffers to chain multiple effects. This is done by defining a `DrawWithEffectsScope` which captures the data you want to apply effects to to a buffer and then applies those effects.
