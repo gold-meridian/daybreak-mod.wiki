@@ -95,3 +95,20 @@ The `DrawData` object (`cdd`) now references our buffer with the effects applied
 ## Outline Rendering
 
 TODO; probably should wait until we use a shader for it.
+
+## Render Target Preservation
+
+It is often that you will want to swap `RenderTarget`s in the middle of drawing. Vanilla's solution to this is `INeedRenderTargetContent`/`ARenderTargetContentByRequest`, which queues special rendering operations to occur all at once and manages the target partially for you. The issue with this is data can lag behind a frame and it's somewhat clunky. This is designed to bypass an issue with swapping targets causing the screen to go black because targets' contents get disposed on swap. `RenderTargetPreserver` is designed to address this directly, preserving execution order.
+
+**DAYBREAK** automatically changes the render target usage of presentation parameters of the graphics device to `PreserveContents`.
+
+> [!IMPORTANT]
+> It is rare that you need to use this API directly. While it is easy and safe to use, you should generally prefer [`RenderTargetScope`](#RenderTargetScope) to preserve targets for you. Other scopes such as `DrawWithEffectsScope` and `DrawOutlinedScope` use this implicitly.
+
+### `PreserveBindings`
+
+Preserves the contents of the given target bindings.
+
+### `GetAndPreserveCurrentBindings`
+
+Requests the targets currently in use by `Main.instance.GraphicsDevice` and preserves them.
