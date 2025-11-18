@@ -26,12 +26,12 @@ DAYBREAK introduces many APIs for creating content within tModLoader, configurin
 
 ## ID Sets
 
-> See [the page on Asset Utilities](IDs).
+> See [the page on IDs](IDs).
 
 DAYBREAK adds many ID sets for tweaking behavior for content instances.
 
 ## Rendering Utilities
 
-> See [the page on Asset Utilities](Rendering).
+> See [the page on Rendering](Rendering).
 
 DAYBREAK boasts a diverse set of APIs for aiding in rendering, including novel systems for scoping behavior and safely interfacing with unknowable rendering states (promoting mod compatibility and circumventing contexts where rendering would have to be delayed for a frame).
