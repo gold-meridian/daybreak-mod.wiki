@@ -1,0 +1,1 @@
+**DAYBREAK** has many abstractions to make rendering faster and easier to write, safer to use, and more resistant to unknown contexts (such as when layered on top of other mods).
