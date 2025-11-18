@@ -182,6 +182,47 @@ Combines this object with definite values from `SpritebatchSnapshot` to create a
 
 ## `SpriteBatchScope`
 
+Lets you use a `SpriteBatch` without being concerned about its outside state (such as whether it's already started). Useful for intercepting existing rendering routines.
+
+Saves the incoming `Begin` parameters of the `SpriteBatch` if the `SpriteBatch` is already started and applies it upon `Dispose`. Call `SpriteBatchScope.Begin` to actually begin the `SpriteBatch` with the values you want. Initializing the scope only ends the `SpriteBatch` without starting it.
+
+This snippet from the `DrawOutlinedScope` implementation demonstrates what it excels at:
+
+```cs
+// In DrawOutlinedScope's constructor.  DrawOutlinedScope keeps sbScope as a field.
+// Scoping it here ensures it is ended and can be begun as we'd like.
+sbScope = spriteBatch.Scope();
+{
+    rtScope = contentLease.Scope(clearColor: Color.Transparent);
+    sbScope.Begin(initParameters.ToSnapshot(default_snapshot));
+}
+
+// In the Dispose function, we assume the batch is still began.
+// We can end it and do whatever before disposing the scope.
+spriteBatch.End();
+
+// ...
+
+using (outlineLease.Scope(clearColor: Color.Transparent))
+{
+    spriteBatch.Begin(outlineParameters.ToSnapshot(default_snapshot));
+
+    // ...
+
+    spriteBatch.End();
+}
+
+// ...
+
+// Dispose of the scope.
+// If you don't End it before, the scope will know to End it.
+sbScope.Dispose();
+```
+
+## `Begin`
+
+Begins the `SpriteBatch` with the given `SpriteBatchSnapshot`.
+
 # Miscellaneous Utilities
 
 ## `SizeMatrices`
