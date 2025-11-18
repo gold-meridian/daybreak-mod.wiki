@@ -5,7 +5,7 @@
 > [!TIP]
 > See the [Microsoft Learn article on `using` statements](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/using).
 
-DAYBREAK many utilities (namely related to rendering) which enforce their APIs through scoped contexts. To achieve these, we make use of `IDisposable` objects within `using` statements. This allows us to reliably perform initialization in the object's constructor (including impure mutations of outside state) and deinitialization in a `Dispose` method which will be called automatically. Unless specifically warned against, it is allowed to not call `Dispose` (whether manually or through a `using` statement) until later in your program's execution. Exercise caution with this liberty.
+DAYBREAK adds many utilities (namely related to rendering) which enforce their APIs through scoped contexts. To achieve these, we make use of `IDisposable` objects within `using` statements. This allows us to reliably perform initialization in the object's constructor (including impure mutations of outside state) and deinitialization in a `Dispose` method which will be called automatically. Unless specifically warned against, it is allowed to not call `Dispose` (whether manually or through a `using` statement) until later in your program's execution. Exercise caution with this liberty.
 
 As an example, you can define a [`SpriteBatchScope`](Rendering#SpriteBatchScope) (which defines a scope in which a SpriteBatch's `Begin`/`End` state is saved and restored) as so:
 ```cs
