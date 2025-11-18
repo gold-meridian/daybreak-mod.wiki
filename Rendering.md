@@ -186,6 +186,9 @@ Lets you use a `SpriteBatch` without being concerned about its outside state (su
 
 Saves the incoming `Begin` parameters of the `SpriteBatch` if the `SpriteBatch` is already started and applies it upon `Dispose`. Initializing the scope only ends the `SpriteBatch` without starting it, so be sure to pass your parameters to `SpriteBatch.Begin` when you're ready to begin it.
 
+> [!TIP]
+> It is preferred that you create scopes through the `Scope` extension method: `Main.spriteBatch.Scope()`.
+
 This snippet from the `DrawOutlinedScope` implementation demonstrates what it excels at:
 
 ```cs
@@ -194,7 +197,7 @@ This snippet from the `DrawOutlinedScope` implementation demonstrates what it ex
 sbScope = spriteBatch.Scope();
 {
     rtScope = contentLease.Scope(clearColor: Color.Transparent);
-    sbScope.Begin(initParameters.ToSnapshot(default_snapshot));
+    spriteBatch.Begin(initParameters.ToSnapshot(default_snapshot));
 }
 
 // In the Dispose function, we assume the batch is still began.
