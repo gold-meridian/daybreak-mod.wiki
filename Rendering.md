@@ -133,3 +133,61 @@ Preserves the contents of the given target bindings.
 ### `GetAndPreserveCurrentBindings`
 
 Requests the targets currently in use by `Main.instance.GraphicsDevice` and preserves them.
+
+# SpriteBatch APIs
+
+`SpriteBatch` is a convenient API provided by XNA/FNA to quickly and easily render quads with textures on them (that is, images). **DAYBREAK** extends a lot of functionality to make it easy to use `SpriteBatch`es (namely `Main.spriteBatch`) safely.
+
+## `SpriteBatchSnapshot`
+
+Represents the state of a `SpriteBatch` based on the parameters passed to `Begin`. Used to save the settings of a `SpriteBatch` to be reapplied later.
+
+Can be converted to a [`SpriteBatchParameters`](SpriteBatchParameters) through `ToParameters`.
+
+Also provides extensions to `SpriteBatch` to get these values and apply them.
+
+## `End`
+
+Extensions are provided to get `SpriteBatchSnapshot` instances by calling `SpriteBatch.End`:
+
+```cs
+Main.spriteBatch.End(out var ss);
+```
+
+## `Begin`
+
+You can then immediately begin a `SpriteBatch` again given a snapshot:
+
+```cs
+Main.spriteBatch.Begin(ss);
+```
+
+## `Restart`
+
+Ends the `SpriteBatch` and immediately begins it with the given snapshot:
+
+```cs
+spriteBatch.Restart(ss);
+```
+
+This is most commonly used to commit deferred data to be rendered while reusing snapshot data, but may also be used to end a `SpriteBatch` regardless of its current state to apply the new snapshot state.
+
+## `SpriteBatchParameters`
+
+Like a [`SpritebatchSnapshot`](#SpriteBatchSnapshot), but its parameters are nullable. This object is designed to be used in cases where a user wishes to define an API that takes `SpriteBatch` parameters with default values. Can be combined with a `SpriteBatchSnapshot` to get a new `SpriteBatchSnapshot` instance which uses the values specified in the `SpriteBatchParameters` instance with fallback values for null parameters provided by the `SpriteBatchSnapshot`.
+
+## `ToSnapshot`
+
+Combines this object with definite values from `SpritebatchSnapshot` to create a new `SpritebatchSnapshot` whose values are that of `SpriteBatchParameters` with `null` values replaced with that of the given `SpritebatchSnapshot`.
+
+## `SpriteBatchScope`
+
+# Miscellaneous Utilities
+
+## `SizeMatrices`
+
+Provides utilities to help with matrices, primarily applying matrices to vectors and scaling vectors.
+
+## `PlayerShader`
+
+A thin wrapper over an integer which lets one directly access the local index of a player shader as well as its configuration type. Also makes it easy to get the packed shader integer value by constructing the object directly.
