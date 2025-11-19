@@ -24,4 +24,5 @@ public sealed class KillCountExclusion : GlobalNPC
     ///     drops or increment the Tally Counter count.
     /// </summary>
     public bool DoesntCountKill { get; set; } = false;
+}
 ```
