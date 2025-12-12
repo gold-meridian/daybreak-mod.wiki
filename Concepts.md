@@ -27,7 +27,7 @@ using var s = Main.spritebatch.Scope(...);
 You may need your scope to extend outside of the given scope (such as in the case of beginning the scope in one hook and ending it in another hook, extracting state, or chopping up delegates inside IL edits). You can do so by calling `Dispose` manually. When doing so, ensure `Dispose` is *always* called by wrapping the context in which you dispose of it in a [`try`-`finally`](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/exception-handling-statements) block.
 
 ```cs
-SpriteBatchScope sbScope;
+SpriteBatchScope? sbScope;
 
 void HookOne()
 {
@@ -45,7 +45,7 @@ void HookTwo()
     finally
     {
         // Dispose of the scope and immediately free it.
-        sbScope.Dispose();
+        sbScope?.Dispose();
         sbScope = null;
     }
 }
