@@ -1,6 +1,6 @@
 **DAYBREAK** introduces APIs for defining expected and guaranteed behavior in your code, allowing for more flexible error checking and catching issues before they make it to production.
 
-Most contracts take the form of attributes in `Daybreak.Common.CodeAnalysis` and are not evaluated at runtime in non-developer contexts to avoid incurring performance hits during loading. If you are a developing a mod, developer mod is already enabled and these checks will apply.
+Most contracts take the form of attributes in `Daybreak.Common.CodeAnalysis` and are not evaluated at runtime in non-developer contexts to avoid incurring performance hits during loading. If you are a developing a mod, developer mode is already enabled and these checks will apply.
 
 # Cloneability Contracts
 
