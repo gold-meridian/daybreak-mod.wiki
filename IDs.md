@@ -54,7 +54,7 @@ Sets that apply to rarity IDs.
 
 ### `SpecialRarity`
 
-Used to apply a custom `IRarityTextRenderer` implementation to a vanilla rarity or rarity not implemented by your mod. See [the page on Rarity Rendering](Rarity Rendering) for more information.
+Used to apply a custom `IRarityTextRenderer` implementation to a vanilla rarity or rarity not implemented by your mod. See [the page on Rarity Rendering](Rarity-Rendering) for more information.
 
 ## Tile Sets (`DaybreakTileSets`)
 
